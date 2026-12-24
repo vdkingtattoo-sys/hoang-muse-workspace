@@ -1,0 +1,75 @@
+{
+  "name": "error_handler",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## SAU KHI NHẬP\n\nMở **Send Telegram Error**: chọn Telegram credential và thay `THAY_CHAT_ID_CUA_BAN` bằng chat_id thật. Kích hoạt workflow này, rồi chọn **error_handler** trong Settings → Error Workflow của `form_to_sheets_notify_v1`.",
+        "height": 240,
+        "width": 480,
+        "color": 5
+      },
+      "id": "ec18bd9e-fd88-4c68-b913-984af20bc700",
+      "name": "Sticky Note - Setup",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -320
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "156204f5-9d4a-44c7-ac58-325f0da89a23",
+      "name": "Error Trigger",
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "chatId": "THAY_CHAT_ID_CUA_BAN",
+        "text": "={{ (() => { const esc = v => String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); return '⚠️ Lỗi workflow form\\n\\nWorkflow: ' + esc($json.workflow?.name || '-') + '\\nNode lỗi: ' + esc($json.execution?.lastNodeExecuted || '-') + '\\nLỗi: ' + esc($json.execution?.error?.message || '-') + '\\nThời gian: ' + esc($now.toISO()); })() }}",
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "HTML"
+        }
+      },
+      "id": "e254732a-0097-4cae-a30b-b5df7025de21",
+      "name": "Send Telegram Error",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        280,
+        0
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
+    }
+  ],
+  "connections": {
+    "Error Trigger": {
+      "main": [
+        [
+          {
+            "node": "Send Telegram Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Ho_Chi_Minh"
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}
