@@ -1,0 +1,19 @@
+# Bí mật và credential
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+credentials*.json
+secrets/
+
+# Môi trường chạy
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+
+# Hệ điều hành và log
+.DS_Store
+Thumbs.db
+*.log
