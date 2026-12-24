@@ -5,7 +5,9 @@
 
 - Đưa vào repository ngày 24/12/2026 từ gói workflow đã tạo ngày 22/12/2026.
 - Đã kiểm tra tĩnh: cú pháp JSON, node, kết nối, placeholder và không chứa token/secret/`chat_id` thật.
-- Chưa nhập và chưa chạy thử trên instance n8n 3.6.8 tự host của Hoang; việc tiếp theo là nhập theo hướng dẫn dưới đây và kiểm thử bằng Test URL trước khi kích hoạt.
+- Instance thật là n8n Cloud `vietkevinpro.app.n8n.cloud`, không phải bản tự host trên máy Windows. Workflow `form_to_sheets_notify_v1` trên đó là form đặt hàng thật (Form đặt hàng → Chuẩn hóa đơn → Lưu vào Google Sheets → kiểm tra/chốt SĐT → kiểm tra đơn trùng → Báo Telegram → Cập nhật trạng thái báo → Cảm ơn khách), đã Published từ trước với credential Google Sheets/Telegram và Chat ID thật; mẫu JSON trong thư mục này là bản thiết kế gốc, không nhập trùng lên instance.
+- Ngày 24/12/2026: đã nhập `error-handler.json` thành `error_handler`, chọn credential `Telegram - Hoang Form Notify`, điền Chat ID thật, Publish, và gắn làm Error Workflow cho `form_to_sheets_notify_v1`; workflow chính vẫn Published, không node nào khác bị thay đổi.
+- Đã kiểm thử một lần qua Test URL `/form-test/dat-hang` bằng đơn kiểm thử ghi rõ không phải đơn thật: execution thành công, ghi một dòng vào Google Sheets và gửi một tin Telegram, không lỗi.
 
 ## File
 
@@ -57,4 +59,4 @@ Chỉ bật **Active/Published** và dùng Production URL sau khi các trường
 
 ## Giới hạn
 
-JSON đã được kiểm tra cú pháp, node, kết nối và placeholder ở phía tạo file, nhưng chưa được nhập/chạy trên instance n8n 3.6.8 của Hoang. Nếu n8n báo node hoặc tham số không tương thích khi nhập, chụp ảnh thông báo lỗi và node liên quan (che tên miền/email; không gửi token, Client Secret hay `chat_id`) để sửa đúng schema của instance.
+Hướng dẫn nhập ở trên áp dụng cho một instance mới dùng mẫu JSON gốc. Instance n8n Cloud hiện tại đã chạy bản form đặt hàng phát triển tiếp từ thiết kế này và đã được kiểm thử thành công ngày 24/12/2026 như mục Trạng thái; không nhập mẫu JSON chính đè lên bản đang Published. Nếu n8n báo node hoặc tham số không tương thích khi nhập ở nơi khác, chụp ảnh thông báo lỗi và node liên quan (che tên miền/email; không gửi token, Client Secret hay `chat_id`) để sửa đúng schema của instance đó.
