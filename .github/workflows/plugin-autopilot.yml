@@ -6,7 +6,8 @@ on:
     branches: [main]
 
 permissions:
-  contents: read
+  contents: write
+  pull-requests: write
 
 jobs:
   autopilot:
@@ -17,3 +18,6 @@ jobs:
 
       - name: ChatGPT & Codex Plugin Autopilot
         uses: imMamdouhaboammar/chatgpt-codex-plugin-autopilot@v2.2.0
+        with:
+          action: analyze
+          create-pr: true
