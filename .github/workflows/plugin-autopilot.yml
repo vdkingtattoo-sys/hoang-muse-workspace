@@ -15,9 +15,13 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.AUTOPILOT_TOKEN }}
 
       - name: ChatGPT & Codex Plugin Autopilot
         uses: imMamdouhaboammar/chatgpt-codex-plugin-autopilot@v2.2.0
+        env:
+          GITHUB_TOKEN: ${{ secrets.AUTOPILOT_TOKEN }}
         with:
           action: analyze
           create-pr: true
