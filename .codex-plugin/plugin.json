@@ -1,0 +1,20 @@
+{
+  "schemaVersion": "1.0",
+  "name": "hoang-muse-workspace",
+  "version": "0.1.0",
+  "description": "Auto-scaffolded ChatGPT & Codex plugin for hoang-muse-workspace",
+  "architecture": "skills-only",
+  "skills": [
+    "plugin-autopilot",
+    "readme"
+  ],
+  "entrypoint": "skills/",
+  "assets": {
+    "logoLight": "assets/logo-light.svg",
+    "logoDark": "assets/logo-dark.svg",
+    "mark": "assets/mark.svg"
+  },
+  "repository": "https://github.com/vdkingtattoo-sys/hoang-muse-workspace",
+  "license": "MIT",
+  "_generatedBy": "chatgpt-codex-plugin-autopilot"
+}

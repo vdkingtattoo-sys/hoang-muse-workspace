@@ -1,0 +1,33 @@
+{
+  "name": "Hoang Muse Workspace",
+  "subtitle": "ChatGPT & Codex plugin for hoang-muse-workspace",
+  "description": "Automate workflows and execute capabilities for hoang-muse-workspace.",
+  "category": "Developer Tools",
+  "developerName": "vdkingtattoo-sys",
+  "websiteURL": "https://github.com/vdkingtattoo-sys/hoang-muse-workspace",
+  "customerSupportURL": "https://github.com/vdkingtattoo-sys/hoang-muse-workspace/issues",
+  "privacyPolicyURL": "https://github.com/vdkingtattoo-sys/hoang-muse-workspace/blob/main/PRIVACY.md",
+  "termsOfServiceURL": "https://github.com/vdkingtattoo-sys/hoang-muse-workspace/blob/main/TERMS.md",
+  "version": "0.1.0",
+  "packageName": "hoang-muse-workspace",
+  "capabilities": [
+    "Plugin Autopilot capability",
+    "Readme capability"
+  ],
+  "starterPrompts": [
+    "Show available capabilities for hoang-muse-workspace.",
+    "Run automated tasks using hoang-muse-workspace plugin.",
+    "Explain how to configure workflows for hoang-muse-workspace."
+  ],
+  "brand": {
+    "concept": "Clean ChatGPT & Codex plugin integration for hoang-muse-workspace.",
+    "lightLogo": "./assets/logo-light.svg",
+    "darkLogo": "./assets/logo-dark.svg",
+    "composerIcon": "./assets/mark.svg"
+  },
+  "publisherVerification": {
+    "required": true,
+    "status": "verify-in-openai-platform-before-submission"
+  },
+  "note": "Repository-maintained evidence format for submission preparation."
+}
