@@ -8,7 +8,11 @@
   "skills": "./skills",
   "interface": {
     "displayName": "Hoang Muse Workspace",
-    "shortDescription": "Bo cong cu va skills tu dong hoa cho workspace",
-    "developerName": "Hoang Viet"
+    "shortDescription": "Cong cu tu dong hoa workspace",
+    "longDescription": "Bo cong cu va cac skills tu dong hoa ho tro quan ly quy trinh lam viec tren ChatGPT va Codex.",
+    "developerName": "Hoang Viet",
+    "category": "Productivity",
+    "logo": "./assets/icon.png",
+    "composerIcon": "./assets/icon.png"
   }
 }
