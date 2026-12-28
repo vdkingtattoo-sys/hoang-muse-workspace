@@ -21,11 +21,11 @@ jobs:
         uses: imMamdouhaboammar/chatgpt-codex-plugin-autopilot@v2.2.0
         with:
           action: 'auto'
-          output-dir: 'dist'
+          output-dir: '${{ runner.temp }}/codex-plugin-dist'
           fail-on-error: 'true'
 
       - name: Upload Plugin Release Artifact
         uses: actions/upload-artifact@v4
         with:
           name: codex-plugin-package
-          path: dist/
+          path: ${{ runner.temp }}/codex-plugin-dist/
