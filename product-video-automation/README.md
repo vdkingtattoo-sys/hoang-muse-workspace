@@ -42,7 +42,7 @@ product-video render loai-bo-mo-ban-kho-tay
 Nếu chạy trong Docker:
 
 ```bash
-cp .env.example .env
+cp config.example.txt .env
 docker compose up --build -d
 curl http://localhost:8000/health
 ```
@@ -80,11 +80,10 @@ Pipeline hoạt động ngay bằng heuristic khi chưa cấu hình LLM. Để d
 
 ```dotenv
 LLM_API_URL=https://api.example.com/v1/chat/completions
-LLM_API_KEY=THAY_LLM_API_KEY
 LLM_MODEL=gpt-4o-mini
 ```
 
-Không commit khóa thật. Khi API không cấu hình hoặc gọi thất bại, pipeline tự dùng fallback và ghi `_llm_error`.
+Truyen `LLM_API_KEY` qua secret cua moi truong hoac dich vu chay. Khong luu khoa vao file template, README, hoac commit. Khi API khong cau hinh hoac goi that bai, pipeline tu dung fallback va ghi `_llm_error`.
 
 ## Quy tắc an toàn
 
