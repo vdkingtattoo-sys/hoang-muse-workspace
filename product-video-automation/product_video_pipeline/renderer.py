@@ -21,7 +21,7 @@ def write_srt(project_dir: Path, storyboard: dict) -> str:
         lines.extend([
             str(frame["frame"]),
             f"{start} --> {end}",
-            frame["voiceover"],
+            str(frame.get("voiceover") or ""),
             "",
         ])
     path = project_dir / "captions.srt"
@@ -58,7 +58,12 @@ def render_preview(project_dir: Path, storyboard: dict) -> dict:
         "-pix_fmt", "yuv420p",
         str(output),
     ]
-    result = subprocess.run(command, capture_output=True, text=True)
+    try:
+        result = subprocess.run(command, capture_output=True, text=True, timeout=180)
+    except subprocess.TimeoutExpired:
+        return {"rendered": False, "reason": "ffmpeg timed out"}
+    except OSError as exc:
+        return {"rendered": False, "reason": str(exc)}
     if result.returncode != 0:
         return {"rendered": False, "reason": result.stderr[-2000:], "command": command}
     return {"rendered": True, "path": str(output)}
