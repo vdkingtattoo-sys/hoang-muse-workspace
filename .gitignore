@@ -1,7 +1,6 @@
 # Bí mật và credential
 .env
 .env.*
-!.env.example
 *.key
 *.pem
 credentials*.json
