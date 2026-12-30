@@ -1,0 +1,12 @@
+services:
+  product-video:
+    build: .
+    ports:
+      - "${API_PORT:-8000}:8000"
+    env_file:
+      - .env
+    environment:
+      PROJECT_OUTPUT_DIR: /app/output
+    volumes:
+      - ./output:/app/output
+    restart: unless-stopped
