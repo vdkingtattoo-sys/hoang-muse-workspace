@@ -1,0 +1,15 @@
+{
+  "name": "Loại bỏ mỡ bẩn khó tẩy",
+  "product_url": "https://example.com/product",
+  "category": "Gia dụng",
+  "audience": "Người nội trợ bận rộn",
+  "objective": "Nhận thức thương hiệu và chuyển đổi mua",
+  "platforms": ["TikTok", "Instagram Reels"],
+  "duration_seconds": 15,
+  "language": "vi",
+  "usp": ["Tác động nhanh", "Dễ sử dụng", "Phù hợp nhiều bề mặt"],
+  "proof_points": ["Đánh bay mỡ sau 30 giây"],
+  "competitor_urls": [],
+  "brand_voice": "ngắn gọn, thực tế, không phóng đại",
+  "disallowed_claims": ["diệt 100% vi khuẩn"]
+}

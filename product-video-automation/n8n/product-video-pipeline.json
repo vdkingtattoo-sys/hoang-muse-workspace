@@ -1,0 +1,68 @@
+{
+  "name": "product_video_pipeline",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "product-video-brief",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "b4a96a5d-6de7-4c60-a6aa-1bd65ea7a1b9",
+      "name": "Brief Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [-220, 0],
+      "webhookId": "6a48fa25-03db-4bb7-a91e-f1b20e7b8fe8"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.PRODUCT_VIDEO_API_URL || 'http://product-video:8000' }}/v1/projects",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json) }}",
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "id": "40a74bb8-0949-4cd1-8046-0f30e83c3df5",
+      "name": "Run Pipeline",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [20, 0]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ project_id: $json.project_id, status: $json.manifest.status, directory: $json.directory, review: $json.manifest.review }) }}",
+        "options": {
+          "responseCode": 201
+        }
+      },
+      "id": "8be46b92-9fb5-4e77-a6ce-6d62f657c9d7",
+      "name": "Webhook Response",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [260, 0]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Brief Webhook": {
+      "main": [[{"node": "Run Pipeline", "type": "main", "index": 0}]]
+    },
+    "Run Pipeline": {
+      "main": [[{"node": "Webhook Response", "type": "main", "index": 0}]]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "a6ff2450-7f01-4ce9-a86b-9a8a63ddc31d",
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "tags": []
+}

@@ -10,6 +10,7 @@ Không gian làm việc riêng của Hoang với Muse: workflow, prompt, script 
 | `prompts/` | Prompt cho VEO3, video ngắn, nội dung và các công cụ AI |
 | `scripts/` | Script tự động hóa và tiện ích nhỏ |
 | `projects/` | Mỗi dự án một thư mục con, kèm README riêng |
+| `product-video-automation/` | Pipeline nghiên cứu sản phẩm, kịch bản, storyboard, duyệt và render preview |
 
 ## Quy ước
 
