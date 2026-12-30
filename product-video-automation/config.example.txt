@@ -1,6 +1,6 @@
-LLM_API_URL=
+LLM_API_URL=[https://api.openai.com/v1](https://api.openai.com/v1)
 LLM_MODEL=gpt-4o-mini
 SEARCH_API_URL=
-PROJECT_OUTPUT_DIR=/app/output
+PROJECT_OUTPUT_DIR=./output
 API_HOST=0.0.0.0
 API_PORT=8000
