@@ -35,14 +35,35 @@ Rules:
 """
     result = llm_json(prompt, fallback)
     concepts = result.get("concepts")
-    if not isinstance(concepts, list) or not concepts:
+    if (
+        not isinstance(concepts, list)
+        or len(concepts) != 3
+        or not all(isinstance(concept, dict) for concept in concepts)
+    ):
         result = fallback
+    else:
+        selected = result.get("selected_concept")
+        if not isinstance(selected, int) or isinstance(selected, bool):
+            result["selected_concept"] = 0
     return result
 
 
 def build_storyboard(brief, script: dict) -> dict:
-    concept = script["concepts"][int(script.get("selected_concept", 0)) % len(script["concepts"])]
-    beats = concept.get("beats", [])
+    concepts = script.get("concepts")
+    if not isinstance(concepts, list) or not concepts:
+        concepts = [{
+            "name": "Concept",
+            "beats": [{"visual": brief.name, "vo": brief.name}],
+        }]
+    selected = script.get("selected_concept", 0)
+    if not isinstance(selected, int) or isinstance(selected, bool):
+        selected = 0
+    concept = concepts[selected % len(concepts)]
+    if not isinstance(concept, dict):
+        concept = {"name": "Concept", "beats": []}
+    beats = concept.get("beats")
+    if not isinstance(beats, list) or not beats:
+        beats = [{"visual": brief.name, "vo": brief.name}]
     storyboard = {
         "concept": concept.get("name", "Concept"),
         "format": "9:16",

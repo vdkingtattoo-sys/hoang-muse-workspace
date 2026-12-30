@@ -43,3 +43,25 @@ def test_approval_can_enable_render(tmp_path):
     result = run_pipeline(brief)
     manifest = approve_project(result["project_id"])
     assert manifest["status"] == "approved"
+    assert manifest["review"]["status"] == "approved"
+    assert manifest["review"]["approved"] is True
+
+
+def test_project_id_cannot_escape_output_directory(tmp_path):
+    os.environ["PROJECT_OUTPUT_DIR"] = str(tmp_path)
+    try:
+        approve_project("../outside")
+        assert False, "path traversal should be rejected"
+    except FileNotFoundError:
+        pass
+
+
+def test_malformed_script_falls_back_to_safe_storyboard(tmp_path):
+    from product_video_pipeline.scriptwriter import build_storyboard
+
+    brief = Brief(name="Safe Test", audience="Người mua", duration_seconds=6)
+    storyboard = build_storyboard(brief, {"concepts": "invalid", "selected_concept": "invalid"})
+
+    assert storyboard["duration_seconds"] == 6
+    assert len(storyboard["frames"]) == 1
+    assert storyboard["frames"][0]["end"] == 6

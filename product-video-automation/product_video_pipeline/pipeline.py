@@ -30,6 +30,16 @@ def write_json(path: Path, value):
     path.write_text(json.dumps(value, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
+def project_directory(project_id: str) -> Path:
+    if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", project_id):
+        raise FileNotFoundError(project_id)
+    root = Path(os.getenv("PROJECT_OUTPUT_DIR", "output")).resolve()
+    directory = (root / project_id).resolve()
+    if directory.parent != root:
+        raise FileNotFoundError(project_id)
+    return directory
+
+
 def run_pipeline(brief: Brief) -> dict:
     directory = project_dir(brief)
     research = analyze_sources(brief)
@@ -57,25 +67,26 @@ def run_pipeline(brief: Brief) -> dict:
 
 
 def approve_project(project_id: str) -> dict:
-    root = Path(os.getenv("PROJECT_OUTPUT_DIR", "output"))
-    directory = root / project_id
+    directory = project_directory(project_id)
     manifest_path = directory / "manifest.json"
     if not manifest_path.exists():
         raise FileNotFoundError(project_id)
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     if manifest["review"]["violations"]:
         manifest["status"] = "rejected"
+        manifest["review"]["status"] = "rejected"
+        manifest["review"]["approved"] = False
         write_json(manifest_path, manifest)
         return manifest
     manifest["status"] = "approved"
+    manifest["review"]["status"] = "approved"
     manifest["review"]["approved"] = True
     write_json(manifest_path, manifest)
     return manifest
 
 
 def render_project(project_id: str) -> dict:
-    root = Path(os.getenv("PROJECT_OUTPUT_DIR", "output"))
-    directory = root / project_id
+    directory = project_directory(project_id)
     manifest_path = directory / "manifest.json"
     if not manifest_path.exists():
         raise FileNotFoundError(project_id)
