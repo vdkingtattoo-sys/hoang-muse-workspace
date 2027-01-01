@@ -84,7 +84,6 @@ LLM_API_URL=https://api.example.com/v1/chat/completions
 LLM_MODEL=gpt-4o-mini
 ```
 
-Truyen `LLM_API_KEY` qua secret cua moi truong hoac dich vu chay. Khong luu khoa vao file template, README, hoac commit. Khi API khong cau hinh hoac goi that bai, pipeline tu dung fallback va ghi `_llm_error`.
 Truyền khóa của bạn qua `LLM_API_KEY` trong biến môi trường hoặc secrets của môi trường triển khai; không commit khóa thật. Khi API không cấu hình hoặc gọi thất bại, pipeline tự dùng fallback và ghi `_llm_error`.
 
 ## Quy tắc an toàn
